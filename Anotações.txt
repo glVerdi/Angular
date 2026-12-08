@@ -1,0 +1,12 @@
+É um framework JavaScript para desenvolvimento web.
+    Os frameworks nos dá acesso a um ecossistema completo, para desenvolver um projeto completo. Frameworks são compostos por váriso módulos e cada módulo resolve um problema 
+É mantido pelo Google
+Plataforma sólida para construir apps robustos, escaláveis e eficientes 
+Usa conceitos de Orientação a Objetos
+Usa o typescript, que usa a tipagem no JavaScript, nos permitindo usar orientação a objetos
+Intalar o NodeJs e a cli do angular (npm install -g @angular/cli), instalado de forma global. 
+    cli é a interface de linha de comando do angular, permitindo gerenciar aplicações angular, fazer a criação de novas aplicações, inicializar elas
+    criar um novo projeto: ng new nome e escolher css puro e escolher N 
+Para executar basta rodar npm run start
+Criar um component é: ng generate component components/home (ng g c component/home)- cria a pasta components e dentro dela cria o home, components é o padrão da comunidade
+Para criar um service: ng generate service services/enviaFormulario (ng g s services/enviaFormulario) - cria a pasta services e dentro dela cria enviaFormulario
