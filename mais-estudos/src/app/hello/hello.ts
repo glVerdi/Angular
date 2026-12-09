@@ -6,4 +6,11 @@ import { Component } from '@angular/core';
   styleUrl: './hello.css', // Referencia o arquivo css
   templateUrl: './hello.html', // Referencia o arquivo html
 })
-export class Hello {}
+export class Hello {
+  protected title ='Welcome to Modern Angular!' // Pode ser acessado por qualquer outra classe que está extending a classe hello
+  protected isDisable = false
+  protected onClick() {
+    console.log("Button clicked")
+    this.isDisable = !this.isDisable
+  }
+}
