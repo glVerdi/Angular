@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, effect } from '@angular/core';
 
 @Component({
   imports: [],
@@ -19,6 +19,10 @@ export class Hello { // protected só será referenciado no template
   protected count = signal(0) // Valor inicial = 0
 
   protected doubleCount = computed(() => this.count() * 2) // Não acesso o signal diretamente. Depende do sinal count, quando o count atualiza o doubleCount atualizla automaticamente
+
+  private  readonly countLog = effect(() => { // não fazemos referencia ao template
+    console.log("Count chaged: ", this.count())
+  })
 
   protected increaseCounter() {
     //count += 1
