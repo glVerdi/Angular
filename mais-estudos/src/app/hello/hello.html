@@ -5,9 +5,10 @@
 <button [disabled]="isDisable"
   (click)="onClick()">Toggle</button>
 
-  <h1>{{count()}}</h1> <!--Sinal-->
+<h1>Count: {{count()}}</h1> <!--Sinal-->
+<h1>Double: {{doubleCount()}}</h1> <!--Sinal computado-->
 
-<button (click)="increateCounter()">+</button>
+<button (click)="increaseCounter()">+</button>
 <button (click)="decreaseCounter()">-</button>
 
 <button (click)="resetCounter()">Reset</button>

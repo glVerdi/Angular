@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 
 @Component({
   imports: [],
@@ -18,17 +18,19 @@ export class Hello { // protected só será referenciado no template
 
   protected count = signal(0) // Valor inicial = 0
 
-  increateCounter() {
+  protected doubleCount = computed(() => this.count() * 2) // Não acesso o signal diretamente. Depende do sinal count, quando o count atualiza o doubleCount atualizla automaticamente
+
+  protected increaseCounter() {
     //count += 1
     this.count.update(value => value + 1) // Update o valor do signal, baseado no seu valor atual
   }
 
-  decreaseCounter() {
+  protected decreaseCounter() {
     // count -= 1
     this.count.update(value => value - 1) // Update o valor do signal, baseado no seu valor atual
   }
 
-  resetCounter() {
+  protected resetCounter() {
     this.count.set(0) // Irá colocar um valor diretamente no signal
   }
 }
