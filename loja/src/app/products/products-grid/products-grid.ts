@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { Product } from '../product';
 import { MatIcon } from "@angular/material/icon";
@@ -39,12 +39,17 @@ export class ProductsGrid {
     }
   ])
 
+  protected readonly filtredProducts = computed(() => {
+    const term = this.searchTerm().toLocaleLowerCase().trim()
+    if (!term) return this.products()
+
+    return this.products().filter((product) =>
+      product.name.toLocaleLowerCase().includes(term) ||
+      product.description.toLocaleLowerCase().includes(term) )
+  })
+
   protected clearSearch() {
     this.searchTerm.set('')
-  }
-
-  protected trimSearch() {
-    this.searchTerm.update((value) => value.trim())
   }
 
 }
