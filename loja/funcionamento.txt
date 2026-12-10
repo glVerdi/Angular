@@ -1,0 +1,87 @@
+1 - Inicialização
+  O navegador carrega src/index.html, que comtém <app-root></app-root>
+  A inicialização acontece em src/main.ts, bootstrapApplication(App, appConfig)
+  isso significa:
+    1. Carrega o componente raiz App.
+    2. Aplica as configurações definidas em app.config.ts.
+    3. Configura o roteador, embora nenhuma rotta esteja definida atualmente.
+
+2 - Componente principal
+  src/aap/app.ts declara:
+    app-header
+    app-products-grid
+    router-outlet
+  O template em src/app/app.html monta a página
+    O resultado é:
+      Cabeçalho no topo
+      Conteúdo centralizado pela classe .page
+      Grade de produtos dentro do conteúdo principal
+      Espaço vazio reservado ao roteador
+
+3 - Cabeçalho
+  O Header imports Angular Material e CartService
+  O template em header.html contém:
+    Botão com ícone de loja
+    Nome Angular shop
+    Botão Products
+    ícone de carrinho
+  O número exibido no carrinho vem de:
+    cartService.totalItems()
+    Este valor:
+      Começa em zero
+      Aumenta ao adicionar produtos
+      É ocultado pelo matBadgeHidden quando não há itens
+
+4 - Produtos disponíveis
+  A lista está fixa em products-grid.ts
+  Atualmente existem três produtos e cada produto segue a interface Product
+    originalPrice é opcional. Quando existe, o produto recebe o marcador On sale e mostra o preço antigo riscado
+
+5 - Busca de produtos
+  A propriedade searchTerm é um signal:
+    protected readonly searchTerm = signal('')
+    O campo de busca utiliza [(ngmodel)]="searchTerm"
+    Quando o usuário digita:
+      searchTerm é atualizado
+      filterProducts recalcula automaticamente
+      A pesquisa ignora maiúsculas/minúsculas
+      A pesquisa considera nome e descrição
+      Espaços no início e no fim são removidos
+  O código usa @for para criar um card por produto
+    track.product.id ajuda o Angular a identificar cada produto e atualizar a tela com eficiência
+    Se nenhum produto corresponder:
+      <p>No products match your search</p>
+
+6 - Cards dos produtos
+  Cada produto é convertido em uma ProductCard
+    Ele recebe o produto através dfe:
+      readonly product = input.required<Product>()
+    E envia um evento ao clicar no botâo:
+      this.addToCard.emit(this.product())
+  O botão padrão é Add to Cart
+    Este evento percorre o seguinte caminho:
+      ProductCard
+        -> emit(addToCart)
+        -> ProductsGrid recebe o produto
+        -> onAddToCard
+        -> CartService.addToCart
+
+7 - Funcionalidade do carrinho
+  O estado do carrinho está em cart-service.ts
+  Os itens são armazenados assim:
+    private readonly cartItems = signal<CartItem[]>([])
+  Ao adicionar um produto:
+    Se o produto ainda não existe, cria um item com quantidade 1
+    Se o produto já existe, aumenta apenas a prioridade quantity
+    Sempre cria novos objetos; não modifica diretamente o arry anterior
+  Cada item a interface CartItem
+  A quantidade total exibida no cabeçalho é calculada somando todas as quantidade
+    Exemplo: 2 headphones + 1 smartwatch = 3 itens no badge
+  O que acontece ao clicar em Add to Cart:
+    1. O card envia o objeto produto.
+    2. ProductsGrid recebe o evento.
+    3. onAddToCard chama o serviço.
+    4. CartService verifica o ID do produto.
+    5. O carrinho cria ou atualiza o item.
+    6. totalItems() é recalculado.
+    7. Angular atualiza o badge no cabeçalho.
