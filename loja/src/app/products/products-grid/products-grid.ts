@@ -48,8 +48,12 @@ export class ProductsGrid {
       product.description.toLocaleLowerCase().includes(term) )
   })
 
-  protected clearSearch() {
-    this.searchTerm.set('')
+  protected onAddToCard(product: Product) {
+    console.log("Added to cart: ", product.name)
   }
+
+/*   protected clearSearch() {
+    this.searchTerm.set('')
+  } */
 
 }
