@@ -15,7 +15,6 @@ export class ProductCard {
   readonly addToCart = output<Product>()
 
   protected onAddToCArt() {
-    console.log("Button was clicked")
     this.addToCart.emit(this.product())
   }
 }

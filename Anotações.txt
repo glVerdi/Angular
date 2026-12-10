@@ -16,3 +16,10 @@ O componente app é o componente raíz da aplicação
     o app.css - conterá o código de estilização css
     o app.spec.ts - contem as regras de teste, para realizar testes unitários
     o app.ts - é responsável pela lógica de negócio do componente, contém todos os componentes e estados, as variáveis, da aplicação
+
+Os componentes controlam o template(HTML/CSS), exibem dados na tela e capturam ações do usuário (cliques, envio de dormulário.)
+A lógica permitida é a lógica de interface (abrir/fechar um modal, alterar abas, formatar um texto para exibição)
+Recebem dados (via @Innput(), Signals ou lendo diretamente de um Service) e emitem eventos (via @Output() ou chamando métodos do Service)
+
+Os Services centralizam regras de negócios, validações complexas, chamadas HTTP (Apis) e cálculos
+Como os services geralmente são singletons (provideInt: 'root' - cria uma única instÂncia para toda a aplicação), eles funcionaam perfeitamente para guardar e compartilhar o estado de aplicações entre vários componentes usando Signals ou PxJS (BehaviorSubject)

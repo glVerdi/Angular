@@ -1,10 +1,11 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { Product } from '../product';
 import { MatIcon } from "@angular/material/icon";
 import {MatInputModule} from '@angular/material/input';
 import {FormsModule} from '@angular/forms';
 import {MatFormFieldModule} from '@angular/material/form-field';
+import { CartService } from './../../cart/cart-service';
 
 @Component({
   imports: [ProductCard, MatIcon, MatInputModule, FormsModule, MatFormFieldModule],
@@ -39,6 +40,8 @@ export class ProductsGrid {
     }
   ])
 
+  private readonly cartService = inject(CartService)
+
   protected readonly filtredProducts = computed(() => {
     const term = this.searchTerm().toLocaleLowerCase().trim()
     if (!term) return this.products()
@@ -49,7 +52,7 @@ export class ProductsGrid {
   })
 
   protected onAddToCard(product: Product) {
-    console.log("Added to cart: ", product.name)
+    this.cartService.addToCart(product)
   }
 
 /*   protected clearSearch() {
