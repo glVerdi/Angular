@@ -1,0 +1,63 @@
+É um framework JavaScript reativo para desenvolvimento web moderno. Construido utilizando TypeScript. Sua arquitetura é composta por componentes, pequenos grupos de funcionalidades isoladas e independentes.
+    Os frameworks nos dá acesso a um ecossistema completo, para desenvolver um projeto completo. Frameworks são compostos por váriso módulos e cada módulo resolve um problema 
+É mantido pelo Google
+    Um componente é composto geralmente por um arquivo TypeScript, contendo a classe do componente, seus comportamentos e atributos. Um arquivo de estilização css e um arquivo html, contendo a estrutura visual
+Plataforma sólida para construir apps robustos, escaláveis e eficientes 
+Usa conceitos de Orientação a Objetos
+Usa o typescript, que usa a tipagem no JavaScript, nos permitindo usar orientação a objetos
+Intalar o NodeJs e a cli do angular (npm install -g @angular/cli), instalado de forma global. 
+    cli é a interface de linha de comando do angular, permitindo gerenciar aplicações angular, fazer a criação de novas aplicações, inicializar elas
+    criar um novo projeto: ng new nome e escolher css puro e escolher N 
+Para executar basta rodar npm run start ou ng serve. Sempre irá ser o caminho: http://localhost:4200/
+Criar um component é: ng generate component components/home (ng g c component/home)- cria a pasta components e dentro dela cria o home, components é o padrão da comunidade
+Para criar um service: ng generate service services/enviaFormulario (ng g s services/enviaFormulario) - cria a pasta services e dentro dela cria enviaFormulario
+O componente app é o componente raíz da aplicação
+    o app.html - representa a estrutura visual do nosso componente
+    o app.css - conterá o código de estilização css
+    o app.spec.ts - contem as regras de teste, para realizar testes unitários
+    o app.ts - é responsável pela lógica de negócio do componente, contém todos os componentes e estados, as variáveis, da aplicação
+
+Os componentes controlam o template(HTML/CSS), exibem dados na tela e capturam ações do usuário (cliques, envio de dormulário.)
+A lógica permitida é a lógica de interface (abrir/fechar um modal, alterar abas, formatar um texto para exibição)
+Recebem dados (via @Innput(), Signals ou lendo diretamente de um Service) e emitem eventos (via @Output() ou chamando métodos do Service)
+
+Os Services centralizam regras de negócios, validações complexas, chamadas HTTP (Apis) e cálculos
+Como os services geralmente são singletons (provideInt: 'root' - cria uma única instÂncia para toda a aplicação), eles funcionaam perfeitamente para guardar e compartilhar o estado de aplicações entre vários componentes usando Signals ou PxJS (BehaviorSubject)
+
+Dentro do app criar outros componentes, services, diretivas
+
+A estrutura de um componente é: um arquivo .html, .css, spec.ts e .ts
+
+O html será o template do componente, é o que vai ser mostrado para o usuário
+
+O CSS terá todos os estilos do componente, são isolados para apenas aquele componente
+
+O ts terá toda a lógica do componente, propriedades e métodos e podem ser acessado pelo template
+
+O spec.ts terá os arquivos de testes unitários 
+
+Cada componente tem a sua responsabilidade bem definida 
+
+Cada um dos componentes tem um seletor e é ele que referencio dentro do template para poder carregar esse componente
+
+Um binding é o ato de conectar o template com a lógica da classe do componente, fazer a conexão entre os dois para passar dados de um para o outro
+
+A interpolação serve para mostrar propriedades da classe do componente dentro do template, pode criar expressões dentro dele, pode invocar métodos - {{}}
+
+O property binding conseguimos atualizar valores das propriedades de um elemento html, traz um valor de uma propriedade da classe do componente para dentro dessa propriedade do elemento html - <h1 [innerText]="tituloHeader"></h1> Valor da propriedade da classe do nosso componente - <button [disabled]="false"></button> Valor da propriedade fixa
+
+No event binding recuperamos eventos, iremos interceptar executar uma lógica quando um certo evento ocorre <button (click)='atualizarTitulo()'>Atualizar</button>, colocamos métodos para serem executados e estes métodos estão na classe do componente
+
+Two-Way Data binding é uma transição de dados de dois caminhos ao mesmo tempo, o valor da propriedade quando eu atualizo ela, ela atualiza
+
+Classe binding fazer o binding de classes CSS no elemento html, aplicando de forma dinamica
+
+Style binding modifica um estilo em específico neste elemento html, modificação dinâmicas de estilos CSS
+
+Flow control @if, @else-if, @else, @for e @switch, controlar os fluxos de renderização de elementos html dentro do template do componente
+
+Comunicações entre componentes @Imput e @Output, passar via Input do pai para o filho e receber via output do filho para o pai
+
+Services guarda o estado da minha aplicação, o estado são valores, propriedades, métodos que estão armazenados no service que podem ser utilizadas em mais de um local da minha aplicação e que não quer ficar perdendo ela, podem ser utilizados em vários componentes diferentes. Os componentes podem consumir esses valores desse service. InstÂncia única na aplicação toda, com o @Injectable ({ provideIn: 'root}). Vai ter que injetar um service dentro de um componente para consumir as funcionalidades (propriedades e métodos) desse service. Concentra dados em um único local da aplicação e a referencia desses dados não ficarem espalhados pelos componentes
+
+Requisições HTTP faz com mais facilidade, trabalha melhor o response, o request, enviar headers, intercptors - enviar um request e recebe um response - HTTP Client. A implemntação das requisições para serem feitas colocar em services

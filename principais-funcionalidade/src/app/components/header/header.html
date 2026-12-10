@@ -1,0 +1,39 @@
+Header: <span [class.minha-cor]="aplicarClasse">{{ tituloHeader }}</span>
+
+<h3 [style.color]="estiloCor">Meu elemento html</h3>
+
+<h1 [innerText]="tituloHeader"></h1> <!--Valor da propriedade da classe do nosso componente-->
+
+<button [disabled]="false"></button> <!--Valor fixo -->
+
+<!-- <input [value]="valorInput">  one way data-binding-->
+ <input [(ngModel)]="valorInput">
+
+<button (click)="atualizarTitulo()">Atualizar</button>
+
+@if (tipoUsuario === 'feliz') {
+  <p>😊</p>
+} @else {
+  <p>😎</p>
+}
+
+@switch (tipoUsuario) {
+  @case ('feliz') {
+    <p>😊</p>
+  }
+  @default {
+    <p>😎</p>
+  }
+}
+
+@for (usuario of usuarios; track usuario.id) {
+  <p [style.color]="usuario.id === 1 ? 'red' : ''">Nome: {{usuario.nome}}</p>
+}
+
+<h1>Header: {{titulo}} </h1>
+
+<button (click)="emitirValor()">Enviar valor</button>
+
+<p>Header: {{ _storageService.usuarioAtual }}</p>
+
+<button (click)="atualizar()" >Atualizar</button>
