@@ -1,12 +1,12 @@
-Header: <span [class.minha-cor]="aplicarClasse">{{ tituloHeader }}</span>
-
+ Header: <span>{{ tituloHeader }}</span>
+<!--
 <h3 [style.color]="estiloCor">Meu elemento html</h3>
 
-<h1 [innerText]="tituloHeader"></h1> <!--Valor da propriedade da classe do nosso componente-->
+<h1 [innerText]="tituloHeader"></h1> Valor da propriedade da classe do nosso componente
 
-<button [disabled]="false"></button> <!--Valor fixo -->
+<button [disabled]="false"></button> Valor fixo
 
-<!-- <input [value]="valorInput">  one way data-binding-->
+ <input [value]="valorInput">  one way data-binding
  <input [(ngModel)]="valorInput">
 
 <button (click)="atualizarTitulo()">Atualizar</button>
@@ -37,3 +37,4 @@ Header: <span [class.minha-cor]="aplicarClasse">{{ tituloHeader }}</span>
 <p>Header: {{ _storageService.usuarioAtual }}</p>
 
 <button (click)="atualizar()" >Atualizar</button>
+ -->

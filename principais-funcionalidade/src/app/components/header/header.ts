@@ -21,10 +21,10 @@ export class Header {
   atualizar() {
     this._storageService.atualizarUsuario()
   }
-  
 
-  tituloHeader = 'Youtube'
-  valorInput = 'Valor Inicial'
+
+  tituloHeader = 'Gabriel'
+/*   valorInput = 'Valor Inicial'
   aplicarClasse = false
   estiloCor = 'orange'
   tipoUsuario: 'feliz' | 'legal' = 'feliz'
@@ -44,7 +44,5 @@ export class Header {
     this.estiloCor = 'red'
     this.aplicarClasse = !this.aplicarClasse
     console.log(this.valorInput)
-
-
-  }
+  }*/
 }

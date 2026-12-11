@@ -61,3 +61,9 @@ Comunicações entre componentes @Imput e @Output, passar via Input do pai para 
 Services guarda o estado da minha aplicação, o estado são valores, propriedades, métodos que estão armazenados no service que podem ser utilizadas em mais de um local da minha aplicação e que não quer ficar perdendo ela, podem ser utilizados em vários componentes diferentes. Os componentes podem consumir esses valores desse service. InstÂncia única na aplicação toda, com o @Injectable ({ provideIn: 'root}). Vai ter que injetar um service dentro de um componente para consumir as funcionalidades (propriedades e métodos) desse service. Concentra dados em um único local da aplicação e a referencia desses dados não ficarem espalhados pelos componentes
 
 Requisições HTTP faz com mais facilidade, trabalha melhor o response, o request, enviar headers, intercptors - enviar um request e recebe um response - HTTP Client. A implemntação das requisições para serem feitas colocar em services
+
+Formulários Templates Driven Form é um formulário baseado no template, as regras de comportamento desse formulário estarão no template. Usa para formulários mais simples que vai ter um input, um selectbox, um textArea, gerencia poucos elementos, usa two way data binding
+
+Formulários Reactive Forms formulários mais complexos, dinamicos, que vai ter que adicionar, remover itens, fazer muitas validações, cria estrutura do formulario apartir da classe do componente
+
+Rotas mudar de rotas sem que a aplicação fique recarregando e perca o contexto, as variáveis não irão inicializar novamente, não perde o valor atual delas

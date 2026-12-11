@@ -1,1 +1,18 @@
-<p>Content: {{ _storageService.usuarioAtual }} </p>
+<!--<p>Content: {{ _storageService.usuarioAtual }} </p> -->
+
+<!-- @for (post of postsList; track post.id) {
+  <p>Título: {{post.title}}</p>
+} -->
+
+<!-- <form #UsuarioForm="ngForm" (ngSubmit)="enviarFormulario(UsuarioForm)">
+  Nome: <input name="nomeUsuario"[(ngModel)]="nomeUsuario" required/>
+
+  <button [disabled]="!UsuarioForm.form.valid" type="submit">Enviar</button>
+</form>
+ -->
+
+<form [formGroup]="usuarioForm" (ngSubmit)="enviarFormulario()">
+  Nome: <input formControlName="name">
+
+  <button type="submit" [disabled]="!usuarioForm.valid">Enviar</button>
+</form>
